@@ -1,0 +1,10 @@
+Eight factors cover all fifteen terms from -7 through 7.
+Sparse-row lower coefficient 0.51573604954812584559441120385140219411
+Cubic lower coefficient 5.2453861530640075131339142566436529847
+Balance coefficient 16.509227693871984973732171486712694031
+Row scores passed for 162 rational weights and 20 support sizes each.
+Exact factorial identity passed for 349 lengths and 9 cutoffs each.
+Cubic independence and span checks passed over the rationals.
+Rounding preserved all 28,224 integral pair sums, including 756 ties.
+All 315 basis tests passed. At M=1,000,000 the sizes are 82,096 and 83,097.
+PASS. Finite checks only.

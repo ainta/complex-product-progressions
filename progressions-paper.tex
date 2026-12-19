@@ -1,0 +1,1316 @@
+% One-file manuscript. Run pdfLaTeX three times with shell escape disabled.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{linkblue}{RGB}{20,60,130}
+\hypersetup{linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,
+  pdfdisplaydoctitle=true,bookmarksnumbered=true,
+  pdftitle={The Longest Arithmetic Progression in a Complex Product Set},
+  pdfauthor={Sunghyeon Jo},
+  pdfkeywords={arithmetic progressions, product sets, multiplicative rank, multiplicative bases},
+  pdfsubject={Arithmetic progressions, product sets and multiplicative rank}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\FC}{F_{\C}}
+\newcommand{\mC}{m_{\C}}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\point}[1]{\paragraph{#1.}}
+\newcommand{\gC}{g_{\C}}
+\newcommand{\gZ}{g_{\Z}}
+\title{The Longest Arithmetic Progression\\in a Complex Product Set}
+\author{Sunghyeon Jo\\[0.25em]
+  {\normalsize QED, Georgia Tech}\\
+  {\normalsize\href{https://orcid.org/0009-0006-1059-3112}{\texttt{orcid.org/0009-0006-1059-3112}}}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B$ range over all sets of $n$ complex numbers. We prove that the
+maximum length of an arithmetic progression in $B\cdot B=\{xy:x,y\in B\}$
+is $2p_n-\Theta(p_n^{2/3}/\log p_n)$, where $p_n$ is the $n$th prime.
+Every progression of length $(2+o(1))n\log n$ in such
+a product set must eventually contain zero, with asymptotically equal
+numbers of terms on either side. The key step is to show that the
+nonzero terms of an $N$-term complex progression have multiplicative
+rank at least $\pi(\lfloor N/2\rfloor)$ for all sufficiently large $N$,
+with a fixed proportional improvement when zero is absent. We
+prove this by bounding the rank of a matrix of valuations and
+logarithms. A count of independent cubic polynomials gives the
+lower bound for the correction term. The proof is unconditional.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Given a set $B$ of $n$ complex numbers, form its product set
+$B\cdot B=\{xy:x,y\in B\}$. The factors may be equal, and $B$ may contain zero.
+For example, take
+\[
+ B=\{0,\pm1,\pm2,3,5,7\}.
+\]
+Then $B\cdot B$ contains all fifteen integers from $-7$ to $7$.
+The same prime $7$ serves both ends of the progression, since it can
+be multiplied by either $1$ or $-1$. Similarly, $3$ supplies both $6$
+and $-6$.
+
+Write $\FC(n)$ for the greatest length of an arithmetic progression
+of distinct terms in such a product set. Let $p_n$ denote the $n$th prime.
+Zhelezov \cite{Z14,Z15} proved an upper bound of $O(n^{3/2})$ over
+$\C$ and, assuming the generalized Riemann hypothesis, a bound of
+$O_\varepsilon(n^{1+\varepsilon})$ for every $\varepsilon>0$.
+
+\begin{theorem}\label{thm:main}
+As $n\to\infty$,
+\begin{equation}\label{eq:pn}
+ \FC(n)=2p_n-\Theta\!\left(\frac{p_n^{2/3}}{\log p_n}\right)
+       \sim 2n\log n.
+\end{equation}
+Let $A\subseteq B\cdot B$ be a progression of length $N\sim2n\log n$.
+For all sufficiently large $n$, we have
+$A=b\{-L,\ldots,R\}$ with $b\ne0$ and $L,R\sim N/2$.
+If $N=\FC(n)$, then $|L-R|=O(p_n^{2/3}/\log p_n)$.
+\end{theorem}
+
+\smallskip
+{\small\noindent\textit{AI disclosure.} OpenAI Codex contributed to
+the mathematical arguments and literature review and generated most
+of the text. The proofs can be read without running code.\par}
+
+\subsection{Why the leading constant is two}
+Write $[M]=\{1,\ldots,M\}$ and let $\pi(M)$ count the primes up
+to $M$. All logarithms are natural. The example above scales up by
+a factorization of Erd\H{o}s \cite[Lemma I]{Erdos}. Take the primes up
+to $M$, both signs of each positive integer up to $M^{2/3}$, and zero.
+Call their union $B_M$. Then
+\begin{equation}\label{eq:signed}
+ [-M,M]\cap\Z\ \subseteq\ B_M\cdot B_M,\qquad
+ |B_M|=\pi(M)+O(M^{2/3})\sim M/\log M.
+\end{equation}
+To see this, let $1\le u\le M$. If $u\le M^{2/3}$ use $1\cdot u$.
+If $u$ has a prime factor $p>M^{1/3}$, use $p\cdot(u/p)$.
+In the remaining case multiply prime factors, with multiplicities,
+until their product first reaches $M^{1/3}$. The resulting divisor
+and its complementary divisor are both at most $M^{2/3}$.
+In each factorization a small factor can be given either sign.
+Taking $M=\lfloor c n\log n\rfloor$ for any fixed $0<c<1$ gives
+$\liminf \FC(n)/(n\log n)\ge2$.
+
+Why can arbitrary complex factors do no better? A progression through zero contains, up to scaling, the interval $[M]$
+on one side, where $M$ is half the length rounded down. At least $\pi(M)$ multiplicatively independent factors are then
+necessary. We will show that if a progression of the same length misses zero,
+the number of independent factors must exceed $\pi(M)$ by a fixed
+proportion. This forces zero into every extremal example
+once $n$ is large.
+
+\subsection{Earlier work}
+Zhelezov's construction \cite[Theorem 2]{Z14} gives length
+$\Omega(n\log n)$ even with positive integer factors. For those
+factors he obtained the matching upper bound \cite[Theorem 1.1]{Z15}.
+The complex case is Theorem 3 of \cite{Z14} and Theorem 1.2 of
+\cite{Z15}. For a related question on subsets of product sets with
+small additive doubling see \cite[Question 2]{Zset}.
+
+Two distinctions are important here. First, writing the terms as
+$b(j-\xi)$, we allow the shift $\xi$ to vary without restriction.
+Somu \cite[Theorem 3.8]{Somu} allows complex factors and a variable
+starting index $r$ in $P(r+1),\ldots,P(r+N)$ for a fixed integer
+polynomial $P$ with positive leading coefficient. His theorem gives
+$N=O_P(n\log n)$ when $P$ is linear. Fried and Gyarmati \cite{FG}
+study integer bases of polynomial values. For a fixed algebraic
+irrational shift, prime ideals dividing just one term can give a
+linear rank bound \cite[Theorem 1.2 and Corollary 1.3]{Mine}.
+Our argument allows even the degree of the shift to grow.
+
+Second, the factors may be complex even when the target interval
+consists of integers. For positive integer factors Zhelezov
+\cite[Theorem 1.1]{Z17} proved that a progression of length $M$
+requires $\pi(M)+\Omega(M^{2/3}/\log^2 M)$ factors. Pach and
+S\'andor \cite[Theorem 1]{PS} obtained the matching order for $[M]$.
+We use Erd\H{o}s's construction \cite[Lemma II]{Erdos} with
+Chojecki's count \cite[Section 2]{Cho}. For a lower bound with
+complex factors we give a cubic argument and explain the relation
+to Zhelezov's sphere lemma.
+
+\point{Plan of the proof}
+Section~\ref{sec:deduction} deduces Theorem~\ref{thm:main} from
+two estimates. The interval estimate in Section~\ref{sec:second}
+can be read independently. Sections~\ref{sec:matrix}--\ref{sec:tails}
+introduce the matrix argument and already give $\FC(n)\ll n\log n$.
+Sections~\ref{sec:degree}--\ref{sec:gap} sharpen it enough to force zero.
+
+\point{Formal verification}
+Separate Lean~4 proofs cover Proposition~\ref{prop:cubic},
+Lemmas~\ref{lem:max} and~\ref{lem:sparse}, and \eqref{eq:sparse-second}.
+They also verify the single-row bound in Section~\ref{sec:finite}
+and the algebra in \eqref{eq:localdisc}, given the valuation properties
+used there. The asymptotic estimates and Theorem~\ref{thm:main}
+as a whole remain outside the formalization.
+
+\clearpage
+\section{From progressions to intervals}\label{sec:deduction}
+
+\subsection{A gap in multiplicative rank}
+For a finite set $A\subset\C$, let $r(A)$ be the rank of the abelian
+group generated by $A\setminus\{0\}$, ignoring torsion.
+Equivalently, it is the largest size of a multiplicatively independent
+subset. Nonzero numbers are multiplicatively independent if no product
+of their integer powers equals one unless all exponents are zero.
+In particular, distinct positive primes are independent.
+If $A\subseteq B\cdot B$, then
+\begin{equation}\label{eq:basic-rank}
+ r(A)\le |B\setminus\{0\}|,
+\end{equation}
+since all nonzero products lie in the group generated by
+$B\setminus\{0\}$.
+
+For example, both $[M]$ and $[-M,M]\cap\Z$ have rank $\pi(M)$.
+The primes up to $M$ are independent and generate all the
+positive terms, and $-1$ has finite order. With $N=2M+1$, the second example thus has rank about
+$N/(2\log N)$.
+
+\begin{theorem}[Rank gap]\label{thm:gap}
+Let $A$ be an arithmetic progression of $N$ distinct complex numbers.
+For all sufficiently large $N$, uniformly in $A$,
+\begin{equation}\label{eq:gap}
+ 0\notin A\quad\Longrightarrow\quad r(A)>0.51\,\frac{N}{\log N}.
+\end{equation}
+If zero is allowed, the exact minimum of $r(A)$ for all sufficiently
+large $N$ is $\pi(\lfloor N/2\rfloor)$.
+\end{theorem}
+
+The precise constant $0.51$ is inessential. What matters is that it exceeds $1/2$. The bound
+\eqref{eq:gap} is proved in Sections~\ref{sec:matrix}--\ref{sec:gap}.
+Here is why it also gives the exact minimum.
+If $0\in A$, write $A=b\{-L,\ldots,R\}$ with $L+R+1=N$
+and $T=\max(L,R)\ge M=\lfloor N/2\rfloor$. On the longer side
+we have $u,2u,\ldots,Tu$ for $u=b$ or $u=-b$. Dividing by $u$
+shows that $[T]$ lies in the group generated by the nonzero terms.
+Hence $r(A)\ge\pi(T)\ge\pi(M)$. Equality with $\pi(M)$
+holds for $\{-(N-1-M),\ldots,M\}$, since $-1$ is torsion.
+For progressions avoiding zero, \eqref{eq:gap} is strictly larger
+than $\pi(M)\sim N/(2\log N)$.
+
+\subsection{The cost of covering an interval}
+A multiplicative basis of order two for $[M]$ is a set $C$ with
+$[M]\subseteq C\cdot C$. Write $\gC(M)$ for the least size of such
+a basis in $\C^\times$, and $\gZ(M)$ for the corresponding minimum
+in the positive integers. Put
+\[
+ E(M)=\frac{M^{2/3}}{(\log M)^2}.
+\]
+A positive integer basis must contain every prime up to $M$.
+A complex basis can avoid every prime. For instance,
+$\{\mathrm i\}\cup\{-\mathrm i j:j\in[M]\}$ covers $[M]$,
+where $\mathrm i^2=-1$. Every basis nevertheless generates a group
+containing all the primes up to $M$, so its rank is at least $\pi(M)$.
+
+\begin{prop}[Interval estimate]\label{prop:interval}
+There is an absolute constant $c_*>0$ such that, as $M\to\infty$,
+\begin{equation}\label{eq:cost}
+ \pi(M)+(c_*+o(1))E(M)
+ \ \le\ \gC(M)\ \le\ \gZ(M)
+ \ \le\ \pi(M)+(27/2+o(1))E(M).
+\end{equation}
+One may take $c_*=\tfrac{3}{10}(1+3\log 5+\tfrac92(\log 5)^2)
+=5.245386\ldots$.
+\end{prop}
+
+The proof in Section~\ref{sec:second} shows why products of
+\emph{three} small primes force extra elements in a basis of
+order \emph{two}.
+
+\subsection{Proof of the main theorem}
+Let $\mC(N)$ be the least size of a factor set whose product set
+contains some progression of length $N$. Shortening a progression
+or enlarging the factor set shows that
+\begin{equation}\label{eq:inverse}
+ \FC(n)\ge N\quad\Longleftrightarrow\quad \mC(N)\le n.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $M=\lfloor N/2\rfloor$. Theorem~\ref{thm:gap} and
+\eqref{eq:basic-rank} give $\mC(N)\ge\pi(M)$ for large $N$.
+The signed construction \eqref{eq:signed} gives a matching
+asymptotic upper bound. Thus $\mC(N)\sim N/(2\log N)$.
+Taking $N=\lfloor(2\pm\varepsilon)n\log n\rfloor$ in
+\eqref{eq:inverse}, with fixed $0<\varepsilon<1$, gives
+$\FC(n)\sim 2n\log n$.
+
+\point{Locating zero}
+If a progression $A\subseteq B\cdot B$ has length $N\sim2n\log n$, then
+$r(A)\le n\sim N/(2\log N)$. By \eqref{eq:gap}, $A$ contains zero
+for large $n$. Write $A=b\{-L,\ldots,R\}$ and $T=\max(L,R)$.
+Since $\pi(T)\le n$ and $T\ge M\sim n\log n$, the prime number
+theorem gives $T\sim N/2$ and hence $L,R\sim N/2$.
+
+\point{Counting the factors}
+We claim that for all large $N$,
+\begin{equation}\label{eq:sandwich}
+ 1+\gC(M)\le\mC(N)\le 1+\lfloor\sqrt M\rfloor+\gZ(M).
+\end{equation}
+Indeed, take a factor set of minimum size. By \eqref{eq:gap}
+and $\mC(N)\sim N/(2\log N)$, its progression contains zero.
+The longer side contains $u[T]$ for $u=b$ or $-b$. Remove zero
+from the factor set and divide every remaining factor by a fixed
+square root of $u$. The products now contain $[T]\supseteq[M]$.
+This proves the lower bound, in fact with $\gC(T)$ in place of $\gC(M)$.
+
+Conversely, start with an integer basis of size $\gZ(M)$.
+Adjoin zero and the negatives of its members up to $\sqrt M$.
+Every product representing an integer in $[M]$ uses a factor
+at most $\sqrt M$, so both signs are now available. The resulting
+product set contains $2M+1\ge N$ consecutive integers.
+Since $\sqrt M=o(E(M))$, Proposition~\ref{prop:interval} gives
+\begin{equation}\label{eq:min}
+ \mC(N)=\pi(M)+\Theta(E(M)).
+\end{equation}
+
+\point{Returning to a fixed number of factors}
+Write $x=p_n$ and $S(x)=x^{2/3}/\log x$. A change of $S(x)$ in
+the length of one side changes the prime count by about $E(x)$.
+Precisely, for any fixed $t>0$ put $M_t=\lfloor x-tS(x)\rfloor$.
+The prime number theorem in short intervals
+\cite[Corollary 1.3]{GM} gives
+\begin{equation}\label{eq:short}
+ \pi(M_t)=n-(t+o(1))E(x).
+\end{equation}
+Indeed, $x-M_t\sim tS(x)$ lies between $M_t^{3/5}$ and
+$M_t^{0.99}$ for large $n$. This is the only use of primes in
+short intervals.
+
+For $t>27/2$, the upper bounds in \eqref{eq:cost} and
+\eqref{eq:sandwich} give $\mC(2M_t+1)<n$, since $E(M_t)\sim E(x)$.
+Thus a longest progression has length
+$N=\FC(n)\ge 2x-(27+o(1))S(x)$, by letting $t$ decrease to $27/2$.
+
+For this progression the longer side has $T\sim x$. Rescaling
+as above gives $n-1\ge\gC(T)$. If $0<t<c_*$, then
+$\gC(M_t)>n$ by \eqref{eq:cost} and \eqref{eq:short}. Hence
+$T<M_t$ by monotonicity. Letting $t$ increase to $c_*$ yields
+$T\le x-(c_*+o(1))S(x)$. It follows that
+\begin{align}
+ (2c_*+o(1))S(x)&\le 2x-\FC(n)\le (27+o(1))S(x),\label{eq:explicit}\\
+ |L-R|&=2T-N+1\le(27-2c_*+o(1))S(x).\label{eq:imbalance}
+\end{align}
+This proves both assertions.
+\end{proof}
+
+\section{Covering an interval by pairwise products}\label{sec:second}
+We prove Proposition~\ref{prop:interval}. There are two sources of
+constraints on a basis $C$. Each prime up to $M$ must be a product of
+two elements of $C$. In addition, every triple of distinct primes up
+to $M^{1/3}$ must occur as a product of just two elements of $C$.
+We need to add the two costs. Simply bounding each one separately
+would only give the larger of the two.
+
+\subsection{A bound for complex factors}
+\begin{prop}\label{prop:cubic}
+Let $C\subset\C^\times$ be finite, $[M]\subseteq C\cdot C$, and
+$3\le m\le\pi(M)$. Write $T_m$ for the number of triples
+$i<j<k\le m$ such that $p_ip_jp_k\le M$. Then
+\begin{equation}\label{eq:cubic}
+ |C|\ge\pi(M)-m+\frac{T_m}{m}.
+\end{equation}
+\end{prop}
+
+For instance, take $m=\pi(M^{1/3})$. Then $T_m=\binom m3$, so
+\eqref{eq:cubic} already gives
+$\gC(M)\ge\pi(M)+(3/2+o(1))E(M)$. This is enough for the order
+of the correction. We will count more triples to get $c_*$.
+
+\begin{proof}
+Let $p_1,\ldots,p_{\pi(M)}$ be the primes up to $M$ in increasing
+order. There is a map
+\[
+ v:\langle C\rangle\longrightarrow\Q^{\pi(M)},\qquad
+ v(uw)=v(u)+v(w),\qquad v(p_i)=e_i,
+\]
+where $e_i$ are the coordinate vectors. Indeed, tensor the group
+$\langle C\rangle$ with $\Q$ to kill torsion and obtain a vector space.
+The primes are linearly independent there, by unique prime
+factorization. Extend their images to a basis and send the remaining
+basis vectors to zero. This explains why no integrality of $C$ is
+needed. For example, if $\sqrt 2$ and $3/\sqrt 2$ occur among the
+factors and $M\ge3$, their images are $e_1/2$ and $e_2-e_1/2$.
+
+For $u\in C$, encode the first $m$ coordinates as the linear form
+\[
+ L_u=\sum_{i=1}^m v(u)_i X_i,\qquad
+ \mathcal U=\operatorname{span}_{\Q}\{L_u^2:u\in C\}.
+\]
+We will bound $\dim\mathcal U$ from both sides.
+
+\point{Large primes give relations}
+For each $i>m$ choose $u_i,w_i\in C$ satisfying $u_iw_i=p_i$.
+Write $\delta_u$ for the standard basis vector of $\Q^C$ indexed
+by $u$. The $\pi(M)-m$ vectors $\delta_{u_i}+\delta_{w_i}$ are
+linearly independent, since the linear map $\delta_u\mapsto v(u)$
+sends them to distinct coordinate vectors. Also $L_{u_i}=-L_{w_i}$.
+
+Choose $t\in\Q^m$ with $L_u(t)\ne0$ whenever $L_u$ is a nonzero
+form. Finitely many proper hyperplanes cannot cover $\Q^m$.
+The linear map
+\[
+ \Q^C\longrightarrow\mathcal U,\qquad
+ \delta_u\longmapsto L_u(t)L_u^2
+\]
+is onto. The factor $L_u(t)$ makes the expression change sign when
+$L_u$ is negated. Thus the independent vectors just found lie in its
+kernel. Rank--nullity gives
+\begin{equation}\label{eq:Uupper}
+ \dim\mathcal U\le |C|-\pi(M)+m.
+\end{equation}
+
+\point{Small primes give independent cubics}
+For each of the $T_m$ triples choose $u,w\in C$ with
+$uw=p_ip_jp_k$. Then
+$L_u+L_w=X_i+X_j+X_k$. In expanding $(L_u+L_w)^3$, each term
+contains $L_u^2$ or $L_w^2$ as a factor. Hence
+\[
+ (X_i+X_j+X_k)^3\in X_1\mathcal U+\cdots+X_m\mathcal U.
+\]
+These $T_m$ cubics are independent, since $X_iX_jX_k$ occurs
+in just the cubic indexed by $\{i,j,k\}$, with coefficient $6$.
+Thus $T_m\le m\dim\mathcal U$. Combining this with
+\eqref{eq:Uupper} proves the claim.
+\end{proof}
+
+\begin{remark}[Comparison with the sphere argument]
+For $m=\pi(M^{1/3})$ one can also deduce the order of the excess from
+Zhelezov \cite[Lemma 3.5 and the proof of Theorem 1.1]{Z17}.
+
+Round each coordinate of $v(u)$ to the nearest integer, leaving
+half-integers unchanged in a tie. If two coordinates add to an integer,
+so do their rounded values, with the same sum. Reduce modulo $3$,
+using $2^{-1}$ for $1/2$. The resulting vectors still represent
+the prime and triple targets as pairwise sums. Their projections
+$D$ onto the first $m$ coordinates satisfy
+$D+D\supseteq\{e_i+e_j+e_k:i<j<k\le m\}$ in $\F_3^m$.
+Zhelezov's lemma gives $|D|\gg m^2$.
+
+For each nonzero pair $\{z,-z\}$ meeting $D$, assign a fresh
+basis vector to one member and its negative to the other. Assign zero
+to zero. Map each $\delta_u$ to the vector assigned to its projected
+label and extend linearly on $\F_3^C$. This map has rank at least
+$(|D|-1)/2$ and kills all $\pi(M)-m$ large-prime relations. They
+are independent since mapping each $\delta_u$ to its full reduced
+vector sends them to distinct coordinate vectors. Hence
+$|C|\ge\pi(M)-m+(|D|-1)/2$. The cubic proof works directly over $\Q$
+and counts triples even when $m>\pi(M^{1/3})$.
+\end{remark}
+
+\subsection{An integer basis}
+We include the construction of Erd\H{o}s \cite[Lemma II]{Erdos}
+and the count of Chojecki \cite[Lemmas 2.2--2.3 and Proposition 2.4]{Cho}.
+
+\begin{lemma}\label{lem:basis}
+There is a set of positive integers $U$ with
+$[M]\subseteq U\cdot U$ and
+$|U|\le\pi(M)+(27/2+o(1))E(M)$.
+\end{lemma}
+\begin{proof}
+Put $X=M^{1/3}$. Include all primes up to $M$, all positive integers
+up to $M^{3/5}$ and all products in the two families below, where
+$q,r$ range over primes and may coincide.
+\[
+ \{qr:q,r\le X\},\qquad
+ \{qr:X<q\le M^{2/5},\ r\le M/q^2\}.
+\]
+For $m\le M$, a prime factor exceeding $M^{2/5}$ leaves a cofactor
+at most $M^{3/5}$. Suppose all prime factors are at most $M^{2/5}$.
+If at least three of them exceed $M^{1/5}$, let $p\ge q\ge r$ be
+the three largest with multiplicity. Then $qr$ belongs to one of
+the two displayed families, since $q^2r\le pqr\le M$, and
+$m/(qr)\le M^{3/5}$.
+
+If exactly two factors exceed $M^{1/5}$, set one of them aside.
+If there are fewer, set none aside. When the remaining product is
+at most $M^{3/5}$, it and the factor set aside (or $1$) suffice.
+Otherwise multiply the remaining primes in decreasing order until
+their product first reaches $M^{2/5}$. The product is at most
+$M^{3/5}$ since only the first multiplier can exceed $M^{1/5}$.
+Its complementary factor in $m$ is also at most $M^{3/5}$.
+
+The first family costs at most
+$\pi(X)(\pi(X)+1)/2\sim X^2/(2\log^2 X)$ entries. The second costs
+at most
+\[
+ \sum_{\substack{X<q\le M^{2/5}\\ q\ {\rm prime}}}\pi(M/q^2)
+       \sim \frac{X^2}{\log^2 X}.
+\]
+\clearpage
+To estimate this sum, first restrict to $q\le AX$ with $A>1$ fixed.
+This part, divided by
+$X^2/\log^2 X$, tends by the prime number theorem to
+$\int_1^A t^{-2}\,dt$. For larger $q$ in the sum,
+$M/q^2\ge M^{1/5}$, so the tail is
+$\ll(M/\log X)\sum_{q>AX,\ q\ {\rm prime}}q^{-2}
+\ll X^2/(A\log^2 X)$ by partial summation. Let $A\to\infty$.
+Since $X^2/\log^2 X=9E(M)$ and $M^{3/5}=o(E(M))$, the estimate follows.
+\end{proof}
+
+\subsection{The lower coefficient}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:interval}]
+Lemma~\ref{lem:basis} proves the upper bound. For the lower bound
+we increase the cutoff for the small primes by a factor of five.
+Set $X=M^{1/3}$ and $m=\pi(5X)$. The prime number theorem gives
+\[
+ T_m=\left(\frac{V}{6}+o(1)\right)\left(\frac X{\log X}\right)^3,
+ \quad
+ V=\operatorname{vol}\{(u,v,w)\in[0,5]^3:uvw\le1\}.
+\]
+Indeed, the count for each fixed box after division by $(X/\log X)^3$
+tends to the volume of the box. Approximate the region from inside
+and outside by finite unions of boxes, since its boundary has zero
+volume. Repeated primes contribute $O(m^2)$ ordered triples, and
+each distinct triple is counted six times.
+Putting $u=5\e^{-a},v=5\e^{-b},w=5\e^{-c}$ gives
+\[
+ V=\frac{125}{2}\int_{3\log5}^\infty t^2\e^{-t}\,dt
+   =1+3\log5+\frac92(\log5)^2.
+\]
+It follows from Proposition~\ref{prop:cubic} and $m\sim5X/\log X$ that
+\begin{equation}\label{eq:const}
+ \gC(M)\ge\pi(M)+(c_*+o(1))E(M),
+ \qquad c_*=\frac{3V}{10}=5.245386\ldots .
+\end{equation}
+\end{proof}
+
+\section{A matrix for a complex progression}\label{sec:matrix}
+We turn to the rank gap in Theorem~\ref{thm:gap}. Write
+\[
+ A=\{a+bj:j\in[N]\},\qquad a,b\in\C,\quad b\ne0,\quad r=r(A).
+\]
+We seek a matrix that records both multiplicative relations and the
+spacing of the terms.
+
+\point{The model case}
+When $A=[N]$, make a column for each $j$ and a row for each prime $p$.
+Put $v_p(j)\log p$ in position $(p,j)$, where $v_p(j)$ is the exponent
+of $p$ in $j$. Column $j$ sums to $\log j$. Add one row with entries
+$\log(N/j)$ and every column now sums to $\log N$. For instance,
+column $12$ records
+\[
+ 2\log 2+\log 3+\log(N/12)=\log N\qquad(N\ge12).
+\]
+The prime rows record multiplicative relations. They also record
+spacing. If two integers have large entries in the same row, a
+large power of the corresponding prime divides their difference.
+
+We will preserve these two properties for a complex progression.
+The product formula gives a nonnegative matrix $W$ with a common
+column sum $H$ and rank at most $r+1$. Low rank limits the sum
+of the largest entries in all rows. Spacing limits how much can
+remain in the rows after those entries are removed. Together these
+bounds force the rank to be large. For another use of the
+product formula to bound multiplicative rank, see Lu
+\cite[Sections 1 and 3]{Lu}.
+
+\begin{lemma}[{Riazanov and Vyalyi \cite[Theorem 4.3]{RV}}]\label{lem:max}
+Let $W=(w_{ij})$ be a finite nonnegative real matrix of rank $s$
+with at least one column. If each column has sum $H$, then
+\begin{equation}\label{eq:max}
+ \sum_i\max_j w_{ij}\le sH.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The cited theorem takes $H=1$. Lavi \cite[Section 3.3]{Lavi}
+gives a deduction from Fan and Hoffman \cite[Theorem 1.3]{FH}.
+Here is a direct proof. We may assume $s>0$.
+Choose an $s$ by $s$ minor of largest absolute
+determinant. Its $s$ columns, taken in full, form a basis of the
+column space. Write any column in this basis. By Cramer's rule on
+the selected rows, each coefficient has absolute value at most one,
+since replacing one column cannot increase the absolute determinant.
+Nonnegativity now bounds every entry by the sum of the $s$ basis
+entries in its row. Sum the resulting bounds on the row maxima.
+\end{proof}
+
+\subsection{Removing the common factor}
+Set $\xi=-a/b$, so that $a+bj=b(j-\xi)$. Write
+$\I=\{j\in[N]:j\ne\xi\}$ and $m=|\I|\ge N-1$.
+The integer multiplicative relations among the $m$ nonzero terms
+form a lattice of rank $m-r$. The relations in which the exponents
+sum to zero form a sublattice of rank at least $m-r-1$. They satisfy
+\begin{equation}\label{eq:balanced}
+ \sum_{j\in\I}c_j=0,\qquad \prod_{j\in\I}(j-\xi)^{c_j}=1,
+ \qquad c_j\in\Z.
+\end{equation}
+The zero sum cancels $b$, even if $b$ is transcendental.
+If $\xi$ is transcendental, clear the negative exponents and use
+unique factorization of the distinct linear factors $j-X$.
+Every $c_j$ is zero, so $r\ge m-1$.
+
+\subsection{The matrix for an algebraic shift}
+Suppose that $\xi$ is algebraic. Let $P\in\Z[X]$ be its primitive
+irreducible polynomial of degree $d$, with positive leading coefficient
+$c$. Write $\rho_1,\ldots,\rho_d$ for the complex roots of $P$.
+For each rational prime $p$, write $\rho_{p,1},\ldots,\rho_{p,d}$
+for its roots in an algebraic closure of $\Q_p$. Normalize the
+valuation by $v_p(p)=1$ and $v_p(0)=+\infty$. It satisfies
+$v_p(uv)=v_p(u)+v_p(v)$ and $v_p(u+v)\ge\min\{v_p(u),v_p(v)\}$,
+with equality in the latter when the valuations differ.
+Write $x_+=\max(x,0)$.
+
+Give each $j\in\I$ a column. Its entries in the infinite and finite
+rows, respectively, are
+\begin{align}
+ w_{\infty,i,j}
+ &=\frac1d\log\frac{N+|\rho_i|}{|j-\rho_i|},
+   &&1\le i\le d,\label{eq:inf}\\
+ w_{p,i,j}
+ &=\frac{\log p}{d}\bigl(v_p(j-\rho_{p,i})\bigr)_+,
+   &&1\le i\le d,\quad p\text{ prime}.\label{eq:fin}
+\end{align}
+They are well-defined since $P(j)\ne0$. Every entry is nonnegative.
+
+\begin{lemma}\label{lem:matrix}
+Only finitely many rows are nonzero. After discarding zero rows,
+the matrix $W$ has real rank $s\le r+1$ and constant column sum
+\begin{equation}\label{eq:H}
+ H=\frac1d\left(\log c+\sum_{i=1}^d\log(N+|\rho_i|)\right)
+ \ge\log N.
+\end{equation}
+In particular, $|P(j)|\le \exp(dH)$ for $1\le j\le N$.
+\end{lemma}
+\begin{proof}
+For $j\in\I$, primitivity gives
+\begin{equation}\label{eq:gauss}
+ v_p(P(j))=\sum_{i=1}^d \bigl(v_p(j-\rho_{p,i})\bigr)_+.
+\end{equation}
+To verify this for a nonmonic polynomial, recall that the minimum
+valuation of the coefficients is additive under multiplication.
+Indeed, divide each factor by a coefficient of least valuation and
+reduce modulo the maximal ideal. The product of the nonzero reductions
+is nonzero.
+Applying this observation to the factorization of $P$ gives
+\[
+ 0=v_p(c)+\sum_i\min(0,v_p(\rho_{p,i})).
+\]
+When $v_p(\rho_{p,i})<0$, the valuation of $j-\rho_{p,i}$ equals
+$v_p(\rho_{p,i})$ for every integer $j$. This proves
+\eqref{eq:gauss} by cancellation.
+
+Thus only primes dividing $\prod_{j\in\I}P(j)$ contribute. The finite rows in
+a column sum to $\log|P(j)|/d$ by prime factorization. Adding
+\eqref{eq:inf} cancels this dependence on $j$ and gives \eqref{eq:H}.
+The bound for $|P(j)|$ also follows directly from the factorization
+over $\C$.
+
+Every relation \eqref{eq:balanced} remains valid with $\xi$ replaced
+by any complex or $p$-adic root of $P$, by the corresponding embedding
+of $\Q(\xi)$. Taking logarithms of absolute values or taking valuations
+shows that the relation vector lies in the kernel of $W$.
+The constants in \eqref{eq:inf} cancel by the zero sum of the
+exponents. In \eqref{eq:fin} taking positive parts leaves an integral
+root's row unchanged and makes a nonintegral root's row identically
+zero. The kernel therefore contains at least $m-r-1$ independent
+rational vectors. Their independence persists over $\R$.
+\end{proof}
+
+\point{A relation in one row}
+Take $\xi=\sqrt2$ and $N\ge10$. The identity
+\[
+ (1-\sqrt2)^2(10-\sqrt2)=(2-\sqrt2)(3-\sqrt2)^2
+\]
+holds since both sides equal $34-23\sqrt2$. On columns $1,2,3,10$
+the relation vector is $(2,-1,-2,1)$. Take the root of $X^2-2$
+that reduces to $3$ modulo $7$. In units of $(\log 7)/2$ its row
+on those columns is $(0,0,1,2)$, since $3^2-2=7$ and
+$10^2-2=2\cdot7^2$. Its dot product with the relation vector is zero.
+
+\section{How much can remain in a row?}\label{sec:tails}
+We will later delete exceptional columns, so let $\J\subseteq\I$ be
+any nonempty set of columns. Fix an integer $h\ge1$. On $\J$ keep
+the $h$ largest entries of each finite row (all if fewer) and the
+largest entry of each infinite row. Break ties arbitrarily.
+Write $E_h(\J)$ for the sum kept. Lemma~\ref{lem:max} gives
+\begin{equation}\label{eq:Ehupper}
+ E_h(\J)\le h sH.
+\end{equation}
+For a lower bound we estimate the omitted entries by spacing.
+
+\subsection{Finite rows}\label{sec:finite}
+In a row above $p$, write $t_j=(v_p(j-\rho_{p,i}))_+$.
+The values $t_j$ can be fractional. Round each up by counting one
+unit for every integer $\ell\ge1$ with $t_j>\ell-1$.
+If $t_j,t_k>\ell-1$, then $v_p(j-k)>\ell-1$. Thus the indices
+counted at level $\ell$ lie in one residue class modulo $p^\ell$.
+There are at most $\lceil N/p^\ell\rceil$ of them. If any omitted
+entry reaches this level, so do all $h$ retained entries. Hence
+\[
+ \sum_{j\ \mathrm{omitted}}t_j
+ \le\sum_{\ell\ge1}\left(\left\lceil\frac N{p^\ell}\right\rceil-h\right)_+.
+\]
+Multiplying by $(\log p)/d$ and summing over the $d$ roots at each
+prime bounds the total omitted from the finite rows by
+\begin{align}
+ D_h(N)
+ &=\sum_{p}\sum_{\ell\ge1}\log p
+      \left(\left\lceil\frac{N}{p^\ell}\right\rceil-h\right)_+
+       \notag\\
+ &=\log((N-1)!)-\sum_{u=1}^{h-1}\psi((N-1)/u),
+ \qquad \psi(x)=\sum_{p^\ell\le x,\,\ell\ge1}\log p.
+ \label{eq:Dh}
+\end{align}
+For the identity, use $\lceil N/q\rceil=1+\lfloor(N-1)/q\rfloor$.
+Summing the floors gives the logarithm of the factorial. Each of the
+first $h-1$ levels of a floor that is reached removes one $\log p$.
+For fixed $h$, the prime number theorem and Stirling's formula give
+\begin{equation}\label{eq:DhAs}
+ D_h(N)=N\bigl(\log N-1-\hh_{h-1}+o(1)\bigr),
+ \qquad \hh_u=\sum_{v=1}^u \frac1v,\quad \hh_0=0.
+\end{equation}
+
+\subsection{Infinite rows}
+For a complex root $\rho_i$, put $u_i=\log(1+|\rho_i|/N)$.
+Discard the closest index in $\J$ and order the remaining indices
+by increasing distance from $\rho_i$. The $k$th distance in this
+order is at least $k/2$, since a disk of radius $t$ contains at most
+$2t+1$ integers. Thus the omitted sum in this row is at most
+\[
+ \frac1d\sum_{k=1}^{N}\log\frac{2(N+|\rho_i|)}{k}
+ \le\frac Nd(1+\log 2+u_i).
+\]
+Extending the sum to $N$ only adds positive terms.
+This omitted sum is also at most $4N/d$. For $|\rho_i|\le2N$
+use $u_i\le\log 3$. Otherwise each ratio in \eqref{eq:inf}
+is at most $3$. Put $Z=H-\log N$. Since $d^{-1}\sum_i u_i\le Z$,
+the total omitted from the infinite rows is at most
+\begin{equation}\label{eq:arch}
+ N\min\{4,1+\log 2+Z\}.
+\end{equation}
+
+\subsection{Two consequences}
+The estimates give the basic inequality
+\begin{equation}\label{eq:account}
+ |\J|H\le E_h(\J)+D_h(N)+N\min\{4,1+\log 2+Z\}.
+\end{equation}
+First, suppose $r=O(N/\log N)$. Taking $h=1$ and $\J=\I$ gives
+$(N-1-s)H\le\log((N-1)!)+4N$. Hence
+\begin{equation}\label{eq:smallH}
+ H=\log N+O(1).
+\end{equation}
+Second, under the same rank assumption, suppose $N-|\J|=o(N/\log N)$.
+Then $|\J|H=NH-o(N)$. Use the second expression in
+\eqref{eq:arch} and substitute \eqref{eq:DhAs} into \eqref{eq:account}.
+The $NZ$ terms cancel, leaving
+\begin{equation}\label{eq:Ehlower}
+ E_h(\J)\ge\bigl(\hh_{h-1}-\log 2-o(1)\bigr)N.
+\end{equation}
+The errors do not depend on the degree or the coefficients of $P$.
+
+\begin{cor}\label{cor:rank}
+The nonzero terms of every complex arithmetic progression of length
+$N$ have multiplicative rank
+\[
+ r\ \ge\ \left(\frac{11/6-\log 2}{4}-o(1)\right)\frac N{\log N}.
+\]
+In particular $\FC(n)=\Theta(n\log n)$. The upper bound $O(n\log(2n))$
+also holds for progressions in the union of all positive powers
+$B^k=\{b_1\cdots b_k:b_i\in B\}$, for $|B|=n$.
+\end{cor}
+\begin{proof}
+We may take $r\le N/\log N$ and $\xi$ algebraic, since otherwise
+the rank bound is immediate for large $N$.
+Take $h=4$, $\J=\I$ in \eqref{eq:Ehlower}, then use
+\eqref{eq:Ehupper}, $s\le r+1$, and \eqref{eq:smallH}.
+All nonzero products belong to one group of rank at most $n$.
+Inverting the bound for $N/\log N$ gives the claimed upper bound,
+and \eqref{eq:signed} gives the lower bound for two factors.
+\end{proof}
+
+\section{A sharper estimate for rows at large primes}\label{sec:degree}
+The preceding argument gives a coefficient of about $0.285$ in the
+rank bound. We need a coefficient greater than $1/2$ for progressions
+avoiding zero. The loss comes from bounding the $h$ largest entries
+of each row by $h$ copies of its maximum. To improve this, we will
+control the maxima as before and count the other entries by using
+the intersections of the row supports.
+
+We now prove \eqref{eq:gap}. Suppose to the contrary that along a
+sequence of progressions with $N\to\infty$,
+\begin{equation}\label{eq:counter}
+ 0\notin A,\qquad r=r(A)\le 0.51\,N/\log N.
+\end{equation}
+The shift $\xi$ is algebraic by Section~\ref{sec:matrix}, and all $N$
+columns are present. Recall that $s=\rk W\le r+1$ and
+$H=\log N+O(1)$ by \eqref{eq:smallH}.
+
+\subsection{Rational shifts}
+If $d=1$, write $P(X)=cX+c_0$ in lowest terms. By \eqref{eq:H}
+and \eqref{eq:smallH}, $cN+|c_0|\le CN$ for an absolute constant
+$C$. Thus $c\le C$ and $0<|P(j)|\le CN$.
+Every prime $\sqrt{CN}<p\le N$ is coprime to $c$ for large $N$,
+so $p$ divides some $P(j)$, $j\in[N]$.
+Two such primes cannot divide the same $P(j)$.
+The corresponding finite rows of $W$ are nonzero with disjoint
+supports and are therefore independent. Consequently
+\[
+ r+1\ge s\ge\pi(N)-\pi(\sqrt{CN})=(1+o(1))N/\log N,
+\]
+contradicting \eqref{eq:counter}. Hence we can assume $d\ge2$.
+
+\subsection{The estimate we need}
+Put $Y=N/(\log N)^2$, so $Y^2>N$ for large $N$.
+We will find a set of indices
+$\J\subseteq[N]$ with $N-|\J|=o(N/\log N)$ such that
+\begin{equation}\label{eq:goal}
+ E_6(\J)\le \frac{37}{12}sH+o(N).
+\end{equation}
+To see why this is useful, compare with \eqref{eq:Ehlower}.
+Since $\hh_5=137/60$, we would have
+\[
+ \liminf\frac{r\log N}{N}
+ \ge \frac{12}{37}\left(\frac{137}{60}-\log 2\right)
+ >\frac{19}{37}>0.51,
+\]
+where $\log 2<7/10$. This would contradict \eqref{eq:counter}.
+The choice of six ensures that this numerical comparison is strict.
+
+\point{A bound valid for every prime}
+On $\J$, select an index $j_0$ where a given finite row is largest.
+For $j\ne j_0$ with positive entry the ultrametric inequality gives
+\begin{equation}\label{eq:nonmax}
+ w_{p,i,j}\le\frac{\log p}d\,v_p(j-j_0)\le\frac{\log N}d.
+\end{equation}
+By Lemma~\ref{lem:max} the largest entries across all rows contribute
+at most $sH$. We must estimate at most five more entries in each
+finite row. By \eqref{eq:nonmax}, these entries at all primes $p\le Y$
+contribute at most $5\pi(Y)\log N=o(N)$, since each prime has $d$
+rows. For $p>N$ no row has two positive entries. We can therefore
+focus on $Y<p\le N$.
+
+
+\point{Why intersections matter}
+The \emph{support} of a row is the set of columns on which it is
+nonzero. A row with support of size $t\ge1$ contributes at most
+$\min(5,t-1)$ positive entries beyond its maximum to $E_6(\J)$.
+If a finite row is positive at $j$, then it is positive at $k\in\J$
+exactly when $k\equiv j\pmod p$. For $p>Y$, distinct supported
+indices have $v_p(j-k)=1$. At any one prime, two nonempty supports
+are equal or disjoint. At different primes $p,p'>Y$ two supports
+meet in at most one index, since $pp'>N$. Thus after grouping equal
+supports at each prime we may apply Lemma~\ref{lem:sparse}, choosing
+one original row per group. This keeps the rank at most $s$.
+The weights account for the other rows.
+
+\subsection{Counting rows that introduce a new coordinate}\label{sec:sparse}
+Consider exposing the rows one at a time. If a row is the first
+to be nonzero in some column, it increases the rank of the rows
+seen so far. A row meeting several uncovered columns gives us more ways to
+increase the rank. The following estimate makes this observation quantitative.
+
+\begin{lemma}\label{lem:sparse}
+Suppose a real matrix of rank at most $s$ has nonempty row supports
+$S_1,\ldots,S_m$ with $|S_i\cap S_j|\le1$ for $i\ne j$.
+Give the rows weights $0<y_i\le1/2$ such that
+\[
+ \sum_{i:\,j\in S_i} y_i\le1\quad\text{for every column }j.
+\]
+Then
+\begin{equation}\label{eq:sparse}
+ \sum_{i=1}^m\min(5,|S_i|-1)\frac{y_i}{1+y_i}\le\frac{25}{12}s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We choose rows one at a time, each meeting a column missed by all
+earlier rows. Such rows are independent. Let $U$ be the columns
+still uncovered, and call row $i$ active if $t_i=|S_i\cap U|>0$.
+Selecting row $i$ changes $U$ to $U\setminus S_i$. It covers
+all $t_i$ of its own remaining columns and at most one remaining
+column of each other row.
+
+\paragraph{How many rows can we choose?}
+For a weight $y$, set $f_y(0)=0$. For $t\ge1$ define $f_y(t)$
+by the recurrence
+\begin{equation}\label{eq:score}
+ y f_y(t)+t(1-y)\bigl(f_y(t)-f_y(t-1)\bigr)=y.
+\end{equation}
+Equivalently, for $z=y/(1-y)$,
+\[
+ f_y(t)=1-\prod_{j=1}^t(1+z/j)^{-1}.
+\]
+This function is increasing with decreasing increments, since
+$f_y(t)-f_y(t-1)=z(1-f_y(t))/t$.
+
+The sum $P(U)=\sum_i f_{y_i}(t_i)$ gives a lower bound for the
+number of rows we can still choose. To prove this,
+consider the decreases $P(U)-P(U\setminus S_i)$ over all active
+choices $i$, weighting each choice by $y_i$. Fix an active row $k$.
+Choosing $k$ itself contributes $y_k f_{y_k}(t_k)$ to its weighted
+loss. Each of the $t_k$ columns is in other rows of total weight
+at most $1-y_k$. Each such choice reduces $t_k$ by just one.
+Thus the weighted loss for row $k$ is at most
+\[
+ y_k f_{y_k}(t_k)+t_k(1-y_k)
+      \bigl(f_{y_k}(t_k)-f_{y_k}(t_k-1)\bigr)=y_k.
+\]
+This explains the choice of \eqref{eq:score}. Inactive rows lose
+nothing. Summing over $k$, the weighted average decrease is at
+most one. Some active row therefore decreases $P$ by at most one.
+Continue until no active rows remain, when $P=0$. Starting with
+all columns, we obtain $\sum_i f_{y_i}(|S_i|)\le s$.
+
+\point{The numerical bound}
+Since $f_y$ has decreasing increments and $f_y(0)=0$,
+\[
+ f_y(t)\ge\frac{\min(5,t-1)}5\, f_y(6)\qquad (t\ge1).
+\]
+For $t\le6$ use $t/6\ge(t-1)/5$. To bound $f_y(6)$, note that
+$0<z\le1$ and that the first two nonconstant coefficients of
+$\prod_{j=1}^6(1+z/j)$ are $49/20$ and $203/90$. Hence
+\[
+ \left(1-\frac25z\right)\prod_{j=1}^6(1+z/j)
+ \ge \left(1-\frac25z\right)\left(1+\frac{12}5z+2z^2\right)
+ \ge 1+2z.
+\]
+The difference in the last comparison is $z^2(26/25-4z/5)\ge0$.
+It follows that $f_y(6)\ge(12/5)z/(1+2z)=(12/5)y/(1+y)$.
+Substituting this bound and summing over the rows gives
+\eqref{eq:sparse}.
+\end{proof}
+
+Suppose each row meets $t$ columns and each column meets $q+1$
+rows, with $q\ge1$. For a given row, the $t$ sets of $q$ other
+rows in its columns are pairwise disjoint. With $y=1/(q+1)$, the
+fraction $f_y(t)$ above is exactly the one in the selection lemma of
+Tamo and Barg \cite[Lemma 2.1]{TB}. We need the freedom to vary
+the weights from row to row.
+
+If each column belongs
+to at most $d-1$ supports for an integer $d\ge3$, take
+$y_i=1/(d-1)$. Then $y_i/(1+y_i)=1/d$.
+More generally, if weights $x_i>0$ have column sums at most one,
+take $y_i=\min(x_i,1/2)$. Since
+$x_i\le y_i/(1+y_i)+x_i^2$ (use $x_i-x_i^2\le1/4$ when $x_i>1/2$),
+we have
+\begin{equation}\label{eq:sparse-second}
+ \sum_i\min(5,|S_i|-1)x_i\le\frac{25}{12}s+5\sum_i x_i^2.
+\end{equation}
+This form is useful when the sum of the squares is small.
+
+\subsection{Which primes can have repeated supports?}
+Let $\Delta=\disc(P)$. Separability gives $\Delta\in\Z\setminus\{0\}$.
+The formula for the discriminant and the bound
+$|\rho_i-\rho_k|\le(N+|\rho_i|)(N+|\rho_k|)$ give
+\begin{equation}\label{eq:bad}
+ \log |c\Delta|\le(2d-1)dH.
+\end{equation}
+Call $p$ good if $p\nmid c\Delta$, and bad otherwise.
+At a good prime all $p$-adic roots are integral and have distinct
+reductions in the algebraic closure of $\F_p$. Only roots reducing
+to elements of $\F_p$ can give positive entries. Different roots
+then have disjoint supports, and a positive valuation in \eqref{eq:fin}
+equals $v_p(P(j))$ by \eqref{eq:gauss}.
+
+After passing to a subsequence, either $d$ is a fixed integer at
+least two or $d\to\infty$. We prove \eqref{eq:goal} separately in
+these two cases. For fixed $d$ a sieve controls how many rows can meet a
+column. For growing $d$ the discriminant controls the total weight
+of roots with the same support.
+
+\section{Removing exceptional columns in fixed degree}\label{sec:sieve}
+Throughout this section $d\ge2$ is fixed. For each $j\in[N]$ let
+\[
+ k_j=\sum_{\substack{p>Y\\p\ {\rm good}}} v_p(P(j)).
+\]
+This counts the large good prime factors of $P(j)$ with multiplicity.
+A column with $k_j\le d-1$ meets at most $d-1$ of these rows.
+This is exactly the condition needed to use weights $1/(d-1)$
+in degree at least three. In degree two it makes the supports disjoint.
+
+\begin{lemma}\label{lem:sieve}
+Under \eqref{eq:counter}, if $d\ge2$ is fixed along the sequence, then
+\[
+ \#\{j\in[N]: k_j\ge d\}=o(N/\log N).
+\]
+\end{lemma}
+\begin{proof}
+The polynomial may change with $N$. We first show why it must have
+many roots modulo small primes. For a good prime $p$, let $\nu(p)$
+be the number of roots of $P$ in $\F_p$. Of the $d$ rows at $p$,
+at most $\nu(p)$ can contribute. The sum in one such row after
+discarding its largest entry is at most
+\[
+ \frac{\log p}{d}\sum_{\ell\ge1}\left\lfloor\frac{N-1}{p^\ell}\right\rfloor
+ \le\frac Nd\frac{\log p}{p-1}
+\]
+by the argument for \eqref{eq:Dh} with $h=1$. At a bad prime use the same bound for each of the $d$ rows. For $p>N$
+nothing remains after the largest entry in each row is discarded.
+
+On the other hand, these remaining finite entries have total at least
+$NH-sH-4N\ge N\log N-O(N)$ by \eqref{eq:max} and \eqref{eq:arch}.
+Comparing with the preceding upper bounds and using Mertens' estimate
+$\sum_{p\le N}(\log p)/(p-1)=\log N+O(1)$ gives
+\begin{equation}\label{eq:deficit}
+ \sum_{\substack{p\le N\\ p\ {\rm good}}}
+ \left(1-\frac{\nu(p)}d\right)\frac{\log p}{p-1}=O(1).
+\end{equation}
+This deduction uses the small rank assumption, so it is uniform even
+for a varying polynomial.
+
+Put $\lambda=\log\log N$ and let
+\[
+ U=(\log N)^{2d+2},\qquad V=N^{1/\lambda^2},\qquad
+ \Pset=\{p:U<p\le V,\ p\text{ good}\}.
+\]
+If $k_j\ge d$, then $|P(j)|$ is divisible by a product of $d$ primes
+greater than $Y$, counted with multiplicity. Removing those factors
+leaves an integer at most
+\[
+ \frac{\exp(dH)}{Y^d}=O_d((\log N)^{2d})<U.
+\]
+Since $V<Y$, no prime of $\Pset$ can divide $P(j)$.
+
+We bound the number of indices that avoid all these primes.
+From \eqref{eq:deficit},
+$\sum_{p\in\Pset}(d-\nu(p))/p=O_d(1/\log U)$.
+By \eqref{eq:bad} the excluded bad primes in $(U,V]$ contribute
+$o(1)$ to the sum of reciprocals. Mertens' estimate for that sum
+therefore yields
+\begin{equation}\label{eq:mu}
+ \mu:=\sum_{p\in\Pset}\frac{\nu(p)}p
+ =d(\log\log V-\log\log U)+O_d(1)
+ =(d+o(1))\lambda.
+\end{equation}
+
+For completeness, take the even integer $K=2\lceil10d\lambda\rceil$.
+For any subset $S\subseteq\Pset$, the Chinese remainder theorem
+counts the indices at which every $p\in S$ divides $P(j)$ as
+\[
+ N\prod_{p\in S}\frac{\nu(p)}p
+ +O\!\left(\prod_{p\in S}\nu(p)\right).
+\]
+Truncating inclusion--exclusion at $|S|\le K$ gives an upper bound.
+The errors from replacing the counts by their main terms sum to
+$O(\sum_{i=0}^K(dV)^i)=N^{o(1)}$.
+The omitted part of the main terms has absolute value at most
+$N\sum_{i>K}\mu^i/i!$. The number of surviving indices is thus at most
+\[
+ N\prod_{p\in\Pset}\left(1-\frac{\nu(p)}p\right)
+ +N\sum_{i>K}\frac{\mu^i}{i!}+N^{o(1)}.
+\]
+The product is at most $\exp(-\mu)=(\log N)^{-d+o(1)}$.
+For $i>K$, $i!\ge(i/\e)^i$ and \eqref{eq:mu} give
+$\mu^i/i!\le(1/3)^i$ for large $N$. The tail is
+$O(3^{-K})=o(1/\log N)$. Since $d\ge2$, the displayed upper bound
+is $o(N/\log N)$, as required.
+\end{proof}
+
+\subsection{Applying the rank bound}
+Delete the indices with $k_j\ge d$ and denote the remaining set
+by $\J$. Lemma~\ref{lem:sieve} ensures $N-|\J|=o(N/\log N)$.
+By \eqref{eq:bad} there are only $O_d(\log N)$ bad primes.
+
+\point{Degree two}
+Each retained column has $k_j\le1$. Hence the nonzero rows at good
+primes $p>Y$ have disjoint supports on $\J$. There are at most $s$
+such rows. For $p\le N$, every positive entry is $(\log p)/2$
+because multiplicities are counted in $k_j$. Thus the six largest
+entries in a row sum to at most $3\log N$. For $p>N$ there is at
+most one positive entry and it is at most $H$. These rows contribute
+at most $3sH$ in total.
+There are at most $2(1+\pi(Y)+O(\log N))$ other rows, including
+the infinite ones. Each contributes at most $6H$. Hence
+\[
+ E_6(\J)\le3sH+o(N),
+\]
+which gives \eqref{eq:goal} in this case.
+
+\point{Degree at least three}
+The maxima of all rows contribute at most $sH$. By
+\eqref{eq:nonmax}, the additional entries at primes $p\le Y$
+and bad primes contribute $o(N)$ in total.
+At good primes $Y<p\le N$ take the nonempty row supports $S_i$ on
+$\J$. Each column belongs to at most $d-1$ of them.
+Apply Lemma~\ref{lem:sparse} with $y_i=1/(d-1)$.
+Since each entry after the largest is at most $(\log N)/d$,
+\[
+ E_6(\J)
+ \le sH+\frac{\log N}{d}\sum_i\min(5,|S_i|-1)+o(N)
+ \le sH+\frac{25}{12}s\log N+o(N).
+\]
+Since $H\ge\log N$, this proves \eqref{eq:goal} for every fixed degree.
+
+\section{Controlling repeated supports in growing degree}\label{sec:gap}
+Now suppose $d\to\infty$. Retain all columns, so $\J=[N]$.
+We need no bound on how fast the degree grows. We group the rows
+at a given prime by their supports and show that the discriminant
+controls the resulting weights.
+
+\subsection{Weights for roots with the same reduction}
+At each $Y<p\le N$ group together the rows with a common nonempty
+support $S$. Ignore supports of size one, which contribute nothing
+beyond their maxima. Write $G$ for a group of root indices, $S_G$
+for its support, and $p_G$ for its prime. For $p=p_G$ put
+\begin{equation}\label{eq:weights}
+ a_{p,i}=\min\{1,v_p(j-\rho_{p,i})\}\quad(i\in G,\ j\in S_G),
+ \qquad x_G=\frac{\log p}{dH}\sum_{i\in G} a_{p,i}.
+\end{equation}
+The number $a_{p,i}\in(0,1]$ is independent of $j\in S_G$.
+Indeed, $v_p(j-j')\ge1$ for $j,j'\in S_G$, so the two valuations
+agree whenever one of them is less than one.
+If $a_{p,i}<1$, the valuation is constant on $S_G$.
+If $a_{p,i}=1$, at most one valuation exceeds one, since
+$p^2>N$. Thus after a largest entry is removed, every remaining
+positive entry in row $(p,i)$ equals $a_{p,i}(\log p)/d$.
+
+At each $j\in S_G$, the group of rows contributes at least $Hx_G$
+to column $j$. Hence $\sum_{G:\, j\in S_G} x_G\le1$ for each $j$.
+Taking one row per group, we obtain a matrix of rank at most $s$ to
+which \eqref{eq:sparse-second} applies. Lemma~\ref{lem:max} bounds one maximum in each original row, giving
+\begin{align}
+ E_6([N])
+ &\le sH + H\sum_G \min(5,|S_G|-1)x_G+o(N)\notag\\
+ &\le \frac{37}{12}sH+5H\sum_G x_G^2+o(N).
+ \label{eq:almost}
+\end{align}
+The $o(N)$ term accounts for the primes $p\le Y$.
+
+\subsection{Bounding the sum of squares}
+We claim that for each $Y<p\le N$,
+\begin{equation}\label{eq:localdisc}
+ \sum_{G:\,p_G=p}\left(\sum_{i\in G}a_{p,i}\right)^2
+ \le d+v_p(\Delta).
+\end{equation}
+The diagonal terms sum to at most $d$. For a pair $i,k$ in the same
+group, apply the ultrametric inequality at a common index to get
+\begin{equation}\label{eq:pair}
+ a_{p,i}a_{p,k}\le\min(a_{p,i},a_{p,k})
+ \le v_p(\rho_{p,i}-\rho_{p,k}).
+\end{equation}
+We must check that nonintegral roots elsewhere cannot cancel these
+terms in the discriminant. Write
+$\eta_i=\min(0,v_p(\rho_{p,i}))$. As in the proof of
+Lemma~\ref{lem:matrix}, $v_p(c)=-\sum_i\eta_i$.
+Consequently
+\[
+ v_p(\Delta)
+ =2\sum_{i<k}\bigl(v_p(\rho_{p,i}-\rho_{p,k})-\eta_i-\eta_k\bigr).
+\]
+Every summand in parentheses is nonnegative, by the ultrametric
+inequality. Both $\eta_i$ and $\eta_k$ vanish for pairs in
+\eqref{eq:pair}, since any root with nonempty support is integral.
+The formula therefore bounds all cross terms in \eqref{eq:localdisc}.
+
+Multiplying \eqref{eq:localdisc} by $(\log p)^2/(dH)^2$ and summing,
+we conclude from \eqref{eq:bad} that
+\begin{align*}
+ \sum_G x_G^2
+ &\le \frac{\log N}{d^2H^2}
+   \left(d\sum_{p\le N}\log p+\log|\Delta|\right)\\
+ &\ll \frac{N}{d\log N}+1
+ =o(N/\log N).
+\end{align*}
+Here the last step uses $d\to\infty$. As $H=\log N+O(1)$,
+\eqref{eq:almost} proves \eqref{eq:goal} in the remaining case.
+This finishes the contradiction and the proof of
+Theorem~\ref{thm:gap}.\hfill$\square$
+
+\begin{remark}
+The role of the discriminant is local. At a prime where several
+roots fall in the same residue class, the corresponding rows need
+not be independent. We count their common support only once and
+use the discriminant to bound the squares of their combined weights.
+No estimate for the distribution of splitting primes in a varying
+number field is used.
+\end{remark}
+
+\clearpage
+\section{Progressions in multiplicative groups and higher products}\label{sec:powers}
+Theorem~\ref{thm:gap} gives two exact consequences. Hajdu \cite{H}
+and Hajdu and Luca \cite{HL} studied progressions in linear
+combinations of elements of groups of finite rank. For a single
+group with zero adjoined, the maximum has a simple form.
+
+\begin{cor}\label{cor:groups}
+For all sufficiently large $r$, the maximum length of an arithmetic
+progression contained in $\Gamma\cup\{0\}$, over multiplicative
+subgroups $\Gamma\subseteq\C^\times$ of rank at most $r$, is exactly
+\[
+ 2p_{r+1}-1.
+\]
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:gap} gives $\pi(\lfloor N/2\rfloor)\le r$, hence
+$N\le2p_{r+1}-1$, whenever $N$ is large. For equality take the group
+generated by $-1$ and the first $r$ primes. Adjoining zero then gives
+all integers strictly between $-p_{r+1}$ and $p_{r+1}$.
+\end{proof}
+
+The rank result also gives exact answers when the number of factors
+can be chosen freely. Here it matters whether the number of factors
+must be the same for every term. Write
+$B^h=\{b_1\cdots b_h:b_i\in B\}$ and let $\ell(S)$ denote the
+largest length of an arithmetic progression in $S$.
+
+\begin{cor}\label{cor:powers}
+For all sufficiently large $n$, with $B\subseteq\C$ and $|B|=n$,
+\[
+ \max_{B,\,h\ge1}\ell(B^h)=2p_{n-2}-1,\qquad
+ \max_B\ell\!\left(\bigcup_{h\ge1}B^h\right)=2p_{n-1}-1.
+\]
+\end{cor}
+\begin{proof}
+For either upper bound it suffices to treat a progression at least
+as long as the proposed maximum. Its rank is at most $n$. By
+Theorem~\ref{thm:gap} and the prime number theorem, it must contain
+zero, so $0\in B$. It must also extend on both sides of zero.
+Otherwise the ratios on its single side would contain $[N-1]$ and
+$\pi(N-1)>n$ for large $n$.
+
+Write the progression as $b\{-L,\ldots,R\}$, $L,R\ge1$, and
+$T=\max(L,R)$. The group generated by ratios of nonzero terms
+contains both $-1$ and every prime up to $T$.
+Any group generated by $k$ elements and containing $-1$ has rank
+at most $k-1$, since squaring an expression for $-1$ gives a
+nontrivial relation. For the union of powers we may use the $n-1$
+elements of $B\setminus\{0\}$ as generators. For a fixed $h$ we may
+fix $u\in B\setminus\{0\}$ and use only the $n-2$ ratios $v/u$ with
+$v\in B\setminus\{0,u\}$, since the factors $u^h$ cancel. Thus
+$\pi(T)\le n-2$ in the union and $\pi(T)\le n-3$ for a fixed $h$.
+Use $N\le2T+1$ to obtain both upper bounds.
+
+For the union take $B=\{0,-1,p_1,\ldots,p_{n-2}\}$. Prime
+factorization gives every integer of absolute value below $p_{n-1}$,
+using $(-1)^2$ for $1$. For a common length of product take
+$B=\{0,1,-1,p_1,\ldots,p_{n-3}\}$. Every integer of absolute value
+below $p_{n-2}$ can be represented with the same number of factors
+by padding the finitely many representations with $1$.
+\end{proof}
+
+\point{An open question}
+Does $(2p_n-\FC(n))\log p_n/p_n^{2/3}$ tend to a limit?
+Equation~\eqref{eq:explicit} puts its lower and upper limits in
+$[2c_*,27]$. The two bounds in \eqref{eq:sandwich} show that it
+would suffice to obtain the same asymptotic coefficient for the
+excess over $\pi(M)$ in both interval problems.
+
+\clearpage
+\pdfbookmark[1]{References}{paper.references}
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Cho}
+P. Chojecki,
+\href{https://arxiv.org/abs/2607.15306v1}{The second term for strongly
+2-primitive sets}, arXiv:2607.15306 (2026), Section 2.
+
+\bibitem{Erdos}
+P. Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1938-07.pdf}{On sequences of integers no one of which divides the product of two
+others and on some related problems}, \emph{Mitt. Forsch.-Inst.
+Math. Mech. Univ. Tomsk} \textbf{2} (1938), 74--82.
+
+\bibitem{FH}
+K. Fan and A.~J. Hoffman,
+\href{https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport2246.pdf}{Lower bounds for the rank and location of the eigenvalues of a matrix},
+National Bureau of Standards Report 2246 (1953), Theorem 1.3.
+
+\bibitem{FG}
+K. Fried and K. Gyarmati,
+\href{https://math.colgate.edu/~integers/u47/u47.pdf}{On multiplicative bases of finite sets},
+\emph{Integers} \textbf{20} (2020), Paper A47.
+
+\bibitem{GM}
+L. Guth and J. Maynard,
+\href{https://arxiv.org/abs/2405.20552}{New large value estimates for
+Dirichlet polynomials}, \emph{Ann. of Math.} \textbf{203} (2026),
+623--675. We cite Corollary 1.3 of the arXiv version.
+
+\bibitem{H}
+L. Hajdu,
+\href{https://math.unideb.hu/sites/default/files/inline-files/segysegaprev.pdf}{Arithmetic progressions in linear combinations of $S$-units},
+\emph{Period. Math. Hungar.} \textbf{54} (2007), 175--181.
+
+\bibitem{HL}
+L. Hajdu and F. Luca,
+\href{https://math.unideb.hu/sites/default/files/inline-files/hajdulucaaritprogrrev.pdf}{On the length of arithmetic progressions in linear combinations of $S$-units},
+\emph{Arch. Math.} \textbf{94} (2010), 357--363, with
+\href{https://math.unideb.hu/sites/default/files/inline-files/corrigendum_rev.pdf}{corrigendum},
+\textbf{103} (2014), 399--400.
+
+\bibitem{Lavi}
+Y. Lavi,
+\href{https://arxiv.org/abs/2612.02539v1}{Vector packing and sharp bounds for matrices of bounded rank},
+arXiv:2612.02539v1 (2026), Section 3.3.
+
+\bibitem{Lu}
+Z. Lu, \href{https://arxiv.org/abs/2612.19107v1}{Distinct dot products
+and the multiplicative rank of directions}, arXiv:2612.19107 (2026).
+
+\bibitem{Mine}
+M. Mine, \href{https://arxiv.org/abs/2410.09558v2}{An upper bound for the
+number of smooth values of a polynomial and its applications},
+arXiv:2410.09558v2 (2025).
+
+\bibitem{PS}
+P.~P. Pach and C. S\'andor,
+\href{https://arxiv.org/abs/1602.06724v1}{Multiplicative bases and
+an Erd\H{o}s problem}, \emph{Combinatorica} \textbf{38} (2018), 1175--1203.
+We cite Theorem 1 of the arXiv version.
+
+\bibitem{RV}
+A. Riazanov and M. Vyalyi,
+\href{https://arxiv.org/abs/1704.06507v1}{Exploring the bounds on the positive semidefinite rank},
+arXiv:1704.06507v1 (2017), Theorem 4.3.
+
+\bibitem{Somu}
+S.~T. Somu, \href{https://arxiv.org/abs/1511.03232v1}{On integer sequences
+in product sets}, \emph{J. Number Theory} \textbf{180} (2017),
+756--768. The theorem number refers to arXiv:1511.03232v1.
+
+\bibitem{TB}
+I. Tamo and A. Barg,
+\href{https://arxiv.org/abs/1402.0916v1}{Bounds on locally recoverable codes with multiple recovering sets},
+arXiv:1402.0916v1 (2014), Lemma 2.1.
+
+\bibitem{Z14}
+D. Zhelezov,
+\href{https://arxiv.org/abs/1305.4416v3}{Product sets cannot contain long
+arithmetic progressions}, \emph{Acta Arith.} \textbf{163} (2014),
+299--307. Theorem numbers refer to arXiv:1305.4416v3.
+
+\bibitem{Z15}
+D. Zhelezov,
+\href{https://arxiv.org/abs/1502.03704v1}{Improved bounds for arithmetic
+progressions in product sets}, \emph{Int. J. Number Theory} \textbf{11}
+(2015), 2295--2303. Theorem numbers refer to arXiv:1502.03704v1.
+
+\bibitem{Zset}
+D. Zhelezov, \href{https://arxiv.org/abs/1502.03700v1}{On sets with small
+additive doubling in product sets}, \emph{J. Number Theory}
+\textbf{157} (2015), 170--183. We cite the question in the arXiv version.
+
+\bibitem{Z17}
+D. Zhelezov,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/92145}{Discrete spheres and arithmetic progressions in product sets},
+\emph{Acta Arith.} \textbf{178} (2017), 235--248.
+Theorem numbers refer to the journal version.
+\end{thebibliography}
+\end{document}

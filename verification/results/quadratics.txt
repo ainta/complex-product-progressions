@@ -1,0 +1,7 @@
+The worked identity has coordinates (34, -23). The 7-adic row is (0, 0, 1, 2).
+Checked 13 quadratics at three lengths, with 3,393 columns.
+Checked 3,239 nonempty finite rows and 25,912 discarded tails.
+Checked 14,526 row identities from equal triple products.
+Checked 447 support groups including 17 repeated groups.
+Nonintegral roots and fractional valuations occurred in the tests.
+PASS. Finite quadratic examples only.

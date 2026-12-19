@@ -1,0 +1,46 @@
+def Progression.Covers : Finset ℂ → ℕ → Prop :=
+fun C M => ∀ (k : ℕ), 0 < k → k ≤ M → ∃ u z, ↑u * ↑z = ↑k
+def Progression.legalTriples : ℕ → Finset ℕ → Finset (Finset ℕ) :=
+fun M P => {s ∈ Finset.powersetCard 3 P | ∏ p ∈ s, p ≤ M}
+Progression.complex_interval_bound (C : Finset ℂ) (M : ℕ) (P : Finset ℕ) (hC : Progression.Covers C M)
+  (hP : P ⊆ M.primesLE) : (M.primeCounting - P.card) * P.card + (Progression.legalTriples M P).card ≤ C.card * P.card
+Progression.row_max_bound {I J : Type} [Fintype I] [Fintype J] [Nonempty J] (w : J → I → ℝ) (H : ℝ)
+  (hw : ∀ (j : J) (i : I), 0 ≤ w j i) (hH : ∀ (j : J), ∑ i, w j i = H) :
+  (∑ i, Finset.univ.sup' ⋯ fun j => w j i) ≤ ↑(Module.finrank ℝ ↥(Submodule.span ℝ (Set.range w))) * H
+Progression.sparse_rank_bound {I J : Type} [Fintype I] [Fintype J] [DecidableEq J] (w : I → J → ℝ) (S : I → Finset J)
+  (hs : ∀ (i : I) (j : J), j ∈ S i ↔ w i j ≠ 0) (y : I → ℝ) (hy : ∀ (i : I), 0 < y i) (hu : ∀ (i : I), y i ≤ 1 / 2)
+  (hc : ∀ (j : J), (∑ i, if j ∈ S i then y i else 0) ≤ 1) (hint : ∀ (i k : I), i ≠ k → (S k ∩ S i).card ≤ 1) :
+  ∑ i, ↑(min 5 ((S i).card - 1)) * y i / (1 + y i) ≤ 25 / 12 * ↑(Module.finrank ℝ ↥(Submodule.span ℝ (Set.range w)))
+Progression.weighted_rank_bound {I J : Type} [Fintype I] [Fintype J] [DecidableEq J] (w : I → J → ℝ) (S : I → Finset J)
+  (hs : ∀ (i : I) (j : J), j ∈ S i ↔ w i j ≠ 0) (x : I → ℝ) (hx : ∀ (i : I), 0 < x i)
+  (hc : ∀ (j : J), (∑ i, if j ∈ S i then x i else 0) ≤ 1) (hint : ∀ (i k : I), i ≠ k → (S k ∩ S i).card ≤ 1) :
+  ∑ i, ↑(min 5 ((S i).card - 1)) * x i ≤
+    25 / 12 * ↑(Module.finrank ℝ ↥(Submodule.span ℝ (Set.range w))) + 5 * ∑ i, x i ^ 2
+Progression.local_discriminant_bound {I G : Type} [Fintype I] [Fintype G] [DecidableEq I] [DecidableEq G] (g : I → G)
+  (a eta : I → ℝ) (u : ℝ) (v : I → I → ℝ) (ha : ∀ (i : I), 0 ≤ a i) (hu : ∀ (i : I), a i ≤ 1)
+  (he : ∀ (i : I), eta i ≤ 0) (hcontent : u = -∑ i, eta i) (hall : ∀ (i k : I), i ≠ k → min (eta i) (eta k) ≤ v i k)
+  (hnear : ∀ (i k : I), i ≠ k → g i = g k → 0 < a i → 0 < a k → min (a i) (a k) ≤ v i k) :
+  ∑ z, (∑ i, if g i = z then a i else 0) ^ 2 ≤
+    ↑(Fintype.card I) + (2 * (↑(Fintype.card I) - 1) * u + ∑ i, ∑ k ∈ Finset.univ.erase i, v i k)
+Progression.finite_row_tail (N p h : ℕ) (hp : 2 ≤ p) (hh : 1 ≤ h) (K L : Finset ℕ) (t : ℕ → ℝ)
+  (hidx : ∀ j ∈ K ∪ L, 1 ≤ j ∧ j ≤ N) (hdis : Disjoint K L) (hsize : L.Nonempty → h ≤ K.card)
+  (htop : ∀ j ∈ L, ∀ k ∈ K, t j ≤ t k)
+  (hgap : ∀ j ∈ K ∪ L, ∀ k ∈ K ∪ L, j < k → ∀ (e : ℕ), ↑e < t j → ↑e < t k → j + p ^ (e + 1) ≤ k) :
+  ∑ j ∈ L, t j ≤ ∑ e ∈ Finset.range N, ↑((N - 1) / p ^ (e + 1) + 1 - h)
+'Progression.primeCoordinate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.primeCoordinate_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.complex_interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.row_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.param_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.drop_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.loss_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.cutoff_le_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.Rows.pick_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.sparse_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.weighted_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.local_discriminant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progression.finite_row_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
